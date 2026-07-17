@@ -20,6 +20,7 @@ class_name movingObject
 #Variables for boss levels
 @export_group("bossStates")
 @export var bossStates : Array[BossState]
+@export var currentlyEnabled : bool
 
 
 var levelPlayer : rigidPlayer
@@ -131,6 +132,7 @@ func _integrate_forces(state):
 		just_destroyed = false
 	
 	if just_reset:
+		# TODO: ADD BOSS TRANSFORMS
 		state.set_transform(starting_transform)
 		state.set_linear_velocity(Vector2())
 		state.set_angular_velocity(0.0)

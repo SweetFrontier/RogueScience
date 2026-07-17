@@ -81,7 +81,7 @@ func reset(phase:int = 0) -> bool:
 		randomize_block_keys()
 	for moveO in movingObjects:
 		moveO.show()
-		moveO.reset()
+		moveO.reset(phase)
 	for e in electrodes:
 		e.reset()
 	for w in wires:
@@ -133,8 +133,6 @@ func bossCallSequence(body, animationName):
 	startSequence(animationName)
 
 func begin_phase(phase_number : int):
-	print_debug(currentState)
-	print_debug(phase_number == currentState+1)
 	if (!bossTransitioning and phase_number == currentState+1):
 		# reset phase triggers
 		for child in bossStateTriggers:
@@ -142,8 +140,9 @@ func begin_phase(phase_number : int):
 		
 		# play animation
 		bossTransitioning = true
-		# TODO: uncomment bossAnimator.play(str(phase_number))
-		# await bossAnimator.animation_finished
+		# TODO: uncomment
+		$BossAnimator.play(str(currentState)+'-'+str(phase_number))
+		await $BossAnimator.animation_finished
 		
 		# set to next phase
 		bossTransitioning = false
@@ -156,4 +155,5 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and !event.is_echo():
 		if event.keycode == KEY_QUOTELEFT and event.pressed:
 			print_debug("BOSS STILL HAS PROPRIETARY DEBUG RESET. PLEASE FIX.")
+			print("CURR PHASE: ",currentState)
 			reset(currentState)

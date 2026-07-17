@@ -33,11 +33,16 @@ gdscript/warnings/integer_division=0
 
 window/size/viewport_width=1280
 window/size/viewport_height=736
+window/size/mode=2
 window/stretch/mode="canvas_items"
 
 [dotnet]
 
 project/assembly_name="2023KickOffGamejam"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/editortool/plugin.cfg")
 
 [layer_names]
 

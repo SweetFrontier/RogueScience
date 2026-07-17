@@ -21,6 +21,7 @@ implodeable_polygon = NodePath("Polygon2D")
 sound_child = NodePath("AudioStreamPlayer2D")
 button = 66
 TriggerKeySprite = NodePath("TriggerKeySprite")
+bossStates = Array[Resource("res://Scripts/Boss/BossLevelScripts/BossState.gd")]([])
 
 [node name="Polygon2D" type="Polygon2D" parent="."]
 z_index = 30

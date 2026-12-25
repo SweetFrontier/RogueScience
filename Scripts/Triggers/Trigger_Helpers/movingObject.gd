@@ -56,8 +56,20 @@ func _ready():
 	reset()
 
 func reset(state : int = 0):
-	if (bossStates.size() > 0):
-		pass # TODO: position. I have absolutely no clue where or how to do this
+	if (bossStates.size() > 0 and bossStates.size() > state):
+		if (!bossStates[state].active):
+			# INACTIVE, DISABLE
+			set_collision_layer_value(1, false)
+			set_collision_layer_value(5, false)
+			set_collision_mask_value(1, false)
+			freeze = true
+			return
+		else:
+			starting_transform = Transform2D(0, bossStates[state].position)
+
+		if (bossStates[state].activated):
+			pass
+
 	set_collision_layer_value(1, true)
 	set_collision_layer_value(5, true)
 	set_collision_mask_value(1, true)
@@ -132,7 +144,6 @@ func _integrate_forces(state):
 		just_destroyed = false
 	
 	if just_reset:
-		# TODO: ADD BOSS TRANSFORMS
 		state.set_transform(starting_transform)
 		state.set_linear_velocity(Vector2())
 		state.set_angular_velocity(0.0)

@@ -28,7 +28,13 @@ var currentState : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var children = get_children()
+	var children = find_children("*", "baseTrigger")
+	children.append_array(find_children("*", "movingObject"))
+	children.append_array(find_children("*", "wire"))
+	children.append_array(find_children("*", "electrode"))
+	children.append_array(find_children("*", "triggerHolder"))
+	children.append_array(find_children("*", "bossStateTrigger"))
+	
 	var index = 0
 	while index < children.size():
 		var child = children[index]

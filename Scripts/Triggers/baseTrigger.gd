@@ -99,6 +99,9 @@ func react():
 
 func reset(state : int = -1):
 	if (state == -1 or bossStates.size() == 0):
+		print("block Says THIS IS NOT A BOSS LEVEL")
+		print(state)
+		print(bossStates)
 		#if this is not a boss level
 		if show_button:
 			TriggerKeySprite.show()
@@ -114,7 +117,7 @@ func reset(state : int = -1):
 		moveRiderProgress = 0
 	else:
 		# if this is a boss level
-		
+		print("TRIGGER HAS DETECTED BOSS LEVEL")
 		# find nearest preceding valid state
 		var validState = min(state, bossStates.size()-1)
 		
@@ -194,15 +197,18 @@ func resetToState(state : int):
 	var currState = bossStates[state]
 
 	if currState.active:
+		print("ACTIVE, SHOWING TRIGGER")
 		TriggerKeySprite.show()
 		# Set the key to the "unpressed state"
 		TriggerKeySprite.frame = 0
 		# Reset the fade timer and opacity.
 		button_fade_timer = 0.0
 		TriggerKeySprite.modulate.a = startingTranslucency
+		show_button = true
 	else:
 		# Set the button trigger
 		TriggerKeySprite.modulate.a = 0.0
+		show_button = false
 	
 	activated = currState.activated
 	position = currState.position

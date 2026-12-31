@@ -19,6 +19,7 @@ class_name movingObject
 
 #Variables for boss levels
 @export_group("bossStates")
+@export var activeState : int = -1
 @export var bossStates : Array[BossState]
 @export var currentlyEnabled : bool
 
@@ -50,26 +51,42 @@ var magnetTriggers : Array[magnetTrigger]
 var fansInRange : Array[fanTrigger] = []
 
 func _ready():
+	# reset modulation in case boss editor forgot
+	modulate = Color(1, 1, 1, 1)
+
 	starting_transform = get_global_transform()
 	startingCollLayer = collision_layer
 	startingCollMask = collision_mask
 	reset()
 
 func reset(state : int = 0):
-	if (bossStates.size() > 0 and bossStates.size() > state):
-		if (!bossStates[state].active):
-			# INACTIVE, DISABLE
-			set_collision_layer_value(1, false)
-			set_collision_layer_value(5, false)
-			set_collision_mask_value(1, false)
-			freeze = true
-			return
-		else:
-			starting_transform = Transform2D(0, bossStates[state].position)
-
-		if (bossStates[state].activated):
-			pass
-
+	if (state < activeState):
+		# INACTIVE, DISABLE
+		set_collision_layer_value(1, false)
+		set_collision_layer_value(5, false)
+		set_collision_mask_value(1, false)
+		freeze = true
+		return
+	elif (activeState != -1):
+		freeze = false
+		# GET NEAREST POSITION STATE
+		if (bossStates.size() > 0):
+			var validStateIndex = 0
+			var bestStateNum = bossStates[0].state_number
+			for i in range(bossStates.size()):
+				var currStateNum = bossStates[i].state_number
+				if (currStateNum == state):
+					validStateIndex = i
+					break
+				if (abs(currStateNum-state) < abs(bestStateNum-state)):
+					validStateIndex = i
+					bestStateNum = currStateNum
+			
+			var idealpos = bossStates[validStateIndex].position
+			if (idealpos.distance_squared_to(position) > 256):
+				starting_transform = Transform2D(0, bossStates[validStateIndex].position)
+			else: starting_transform = Transform2D(0, position)
+	
 	set_collision_layer_value(1, true)
 	set_collision_layer_value(5, true)
 	set_collision_mask_value(1, true)
@@ -97,6 +114,9 @@ func reset(state : int = 0):
 	deathExplosion.hide()
 	collisionShape.set_deferred("disabled", false)
 	soundPlayer.stream = load("res://Sounds/"+hittingSound[0])
+
+func phase_start(state : int):
+	if (state >= activeState): reset(state)
 
 func destroy():
 	if(isShielded):

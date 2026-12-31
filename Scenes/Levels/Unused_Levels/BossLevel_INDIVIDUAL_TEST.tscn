@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://bnpggr5480t5q" path="res://Art/TileSets/initialTileSet.tres" id="2_rptf0"]
 [ext_resource type="PackedScene" uid="uid://dd6l6fhpuajke" path="res://Scenes/rigidPlayer.tscn" id="6_ublgu"]
 [ext_resource type="PackedScene" uid="uid://dpeaoe3ad3ahy" path="res://Scenes/Triggers/Trigger_Helpers/brokenVat.tscn" id="7_oig0h"]
+[ext_resource type="PackedScene" uid="uid://bmwdwlb5umkan" path="res://Scenes/Triggers/Trigger_Helpers/SecurityBall.tscn" id="8_lj4xm"]
 [ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossState.gd" id="8_mxsrl"]
 [ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossEditorTool.gd" id="8_tm3jk"]
 [ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossStateTrigger.gd" id="9_npaxm"]
@@ -199,26 +200,19 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5etvo"]
 size = Vector2(256, 256)
 
-[sub_resource type="Resource" id="Resource_2nlex"]
+[sub_resource type="Resource" id="Resource_n2p4q"]
 script = ExtResource("8_mxsrl")
 state_number = 0
-position = Vector2(608, 672)
+position = Vector2(649, 192)
 active = false
 activated = false
 
-[sub_resource type="Resource" id="Resource_m58u0"]
+[sub_resource type="Resource" id="Resource_ftb3a"]
 script = ExtResource("8_mxsrl")
 state_number = 0
-position = Vector2(608, 672)
+position = Vector2(649, 192)
 active = true
 activated = false
-
-[sub_resource type="Resource" id="Resource_kfi8l"]
-script = ExtResource("8_mxsrl")
-state_number = 0
-position = Vector2(608, 672)
-active = true
-activated = true
 
 [node name="BossLevel" type="Node2D" node_paths=PackedStringArray("player")]
 script = ExtResource("1_kjliw")
@@ -309,10 +303,14 @@ layer_0/tile_data = PackedInt32Array(589836, 655363, 0, 589837, 327683, 0, 58983
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(608, 672)
 show_button = false
-bossStates = Array[ExtResource("8_mxsrl")]([SubResource("Resource_2nlex"), SubResource("Resource_m58u0"), SubResource("Resource_kfi8l")])
 
 [node name="TriggerKeySprite" parent="Triggers/Phase1/LeftSlopeInvisibleBlock" index="1"]
 position = Vector2(40, -8)
+
+[node name="SecurityBall" parent="Triggers/Phase1" instance=ExtResource("8_lj4xm")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(649, 192)
+bossStates = Array[ExtResource("8_mxsrl")]([SubResource("Resource_n2p4q"), SubResource("Resource_ftb3a")])
 
 [connection signal="body_entered" from="BossStateTrigger" to="BossStateTrigger" method="_on_body_entered"]
 

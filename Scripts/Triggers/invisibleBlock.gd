@@ -24,8 +24,23 @@ func react():
 		sound_child.play()
 
 func reset(state : int = 0):
-	print_debug("THE INVISIBLE BLOCKS ARE NOT BOSS COMPATIBLE")
 	super.reset(state)
+	
+	var shouldReset : bool = true
+	
+	# failsafe for boss state (activated)
+	if (state >= activeState+activeLength):
+		react()
+		return
+	
+	# boss state (dont show yet)
+	if (state < activeState):
+		hide()
+		body.disable()
+		return
+	
+	show()
+	
 	implodeable_polygon.reset()
 	# Make the block translucent
 	implodeable_polygon.color.a = translucent_opacity
@@ -36,6 +51,22 @@ func reset(state : int = 0):
 		if show_button:
 			button_fade_timer = 0
 			TriggerKeySprite.modulate.a = 0
+
+func phase_start(state : int):
+	super.phase_start(state)
+	if (state >= activeState and state < activeState+activeLength):
+		reset(state)
+
+func phase_end(state : int):
+	if (state >= activeState and state < activeState+activeLength):
+		if (!activated and state+1 >= activeState+activeLength):
+			if (optional):
+				hide()
+				body.disable()
+				activated = true
+			else:
+				TriggerKeySprite.hide()
+				react()
 
 func destroy():
 	activated = true

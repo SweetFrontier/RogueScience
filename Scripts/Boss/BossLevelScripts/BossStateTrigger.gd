@@ -9,10 +9,13 @@ signal begin_phase_signal
 var active : bool = false
 
 func reset(state_num):
-	if (state_number == state_num+1):
-		active = true
+	active = (state_number == state_num+1)
+	if (state_num > state_number):
+		$buttonAnim.play("activated")
 
 func _on_body_entered(body):
-	if (body is rigidPlayer):
+	if (active and body is rigidPlayer):
 		active = false
 		emit_signal("begin_phase_signal", state_number)
+		if ($buttonAnim):
+			$buttonAnim.play("activate")

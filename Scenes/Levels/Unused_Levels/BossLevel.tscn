@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://cxlq1ikwvwbun"]
+[gd_scene load_steps=31 format=3 uid="uid://cxlq1ikwvwbun"]
 
 [ext_resource type="Script" path="res://Scripts/levelControllerBoss.gd" id="1_jr4v4"]
 [ext_resource type="TileSet" uid="uid://bnpggr5480t5q" path="res://Art/TileSets/initialTileSet.tres" id="2_e0t7u"]
@@ -6,18 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://dd6l6fhpuajke" path="res://Scenes/rigidPlayer.tscn" id="3_37a51"]
 [ext_resource type="PackedScene" uid="uid://kie1y18fg6sb" path="res://Scenes/TemporaryThings/BossLayoutAttempts/test_final_layout_2.tscn" id="4_rfhlj"]
 [ext_resource type="PackedScene" uid="uid://i330n5f6nsfi" path="res://Scenes/TemporaryThings/BossLayoutAttempts/test_final_layout_3.tscn" id="5_fe020"]
-[ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossStateTrigger.gd" id="6_n7alh"]
 [ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossEditorTool.gd" id="8_kst2w"]
 [ext_resource type="PackedScene" uid="uid://dpeaoe3ad3ahy" path="res://Scenes/Triggers/Trigger_Helpers/brokenVat.tscn" id="8_qwcql"]
 [ext_resource type="PackedScene" uid="uid://dxkklnkpsn70w" path="res://Scenes/Triggers/BreakableBlocks/32x32breakableBlock.tscn" id="9_5lj4m"]
+[ext_resource type="PackedScene" uid="uid://byt2q2lqigjj1" path="res://Scenes/Triggers/StateTrigger/button.tscn" id="9_ryr6l"]
 [ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossState.gd" id="10_ki1uc"]
 [ext_resource type="PackedScene" uid="uid://dnqoj4eg2l7le" path="res://Scenes/Triggers/trampolineTrigger.tscn" id="11_kq7b2"]
 [ext_resource type="PackedScene" uid="uid://ci05tj7j8an3w" path="res://Scenes/Triggers/BreakableBlocks/64x32breakableBlock.tscn" id="12_32wrd"]
 [ext_resource type="PackedScene" uid="uid://6g21fyk11mro" path="res://Scenes/Triggers/InvisibleBlocks/RightSlopeInvisibleBlock.tscn" id="13_argqi"]
 [ext_resource type="PackedScene" uid="uid://p8wyqr1wis6" path="res://Scenes/Triggers/InvisibleBlocks/64x32InvisibleBlock.tscn" id="14_h3ox1"]
-[ext_resource type="PackedScene" uid="uid://bmwdwlb5umkan" path="res://Scenes/Triggers/Trigger_Helpers/SecurityBall.tscn" id="15_5p44r"]
 [ext_resource type="PackedScene" uid="uid://by8l8mnrr610i" path="res://Scenes/Triggers/InvisibleBlocks/LeftSlopeInvisibleBlock.tscn" id="16_wi2gq"]
 [ext_resource type="PackedScene" uid="uid://dgkh4na3ckdg2" path="res://Scenes/Triggers/BreakableBlocks/RightSlopebreakableBlock.tscn" id="18_5wfbk"]
+[ext_resource type="PackedScene" uid="uid://c0eghc3oa7752" path="res://Scenes/Triggers/Trigger_Helpers/movingObject.tscn" id="19_k2624"]
+[ext_resource type="PackedScene" uid="uid://dvbyxsl5e3ol8" path="res://Scenes/Triggers/Trigger_Helpers/TransitionField.tscn" id="20_axdoi"]
 
 [sub_resource type="Animation" id="Animation_jspqy"]
 resource_name = "0-1"
@@ -29,7 +30,7 @@ tracks/0/path = NodePath("FallingBlocks/Midblock:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.3, 0.8),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
 "values": [0.0, 128.0]
@@ -41,7 +42,7 @@ tracks/1/path = NodePath("FallingBlocks/LeftRamp:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.2, 0.7),
+"times": PackedFloat32Array(0.5, 1),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
 "values": [416.0, 640.0]
@@ -53,7 +54,7 @@ tracks/2/path = NodePath("FallingBlocks/LeftRamp:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.2, 0.7),
+"times": PackedFloat32Array(0.5, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.5708, 0.0]
@@ -65,7 +66,7 @@ tracks/3/path = NodePath("FallingBlocks/LeftBotBar:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.4, 0.9),
+"times": PackedFloat32Array(0.7, 1.2),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
 "values": [0.0, 160.0]
@@ -74,6 +75,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_4uj4l"]
 resource_name = "1-2"
 length = 1.5
+step = 0.02
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -146,10 +148,95 @@ tracks/5/keys = {
 "update": 0,
 "values": [-500.0, 0.0]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Triggers/Phase2/32x32breakableBlock2:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.9, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [640.0, 604.0, 608.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Triggers/Phase2/32x32breakableBlock2:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.6, 0.9, 0.96, 1.1, 1.2),
+"transitions": PackedFloat32Array(2, 0.5, 2, 2, 1),
+"update": 0,
+"values": [-128.0, 182.0, 185.0, 196.0, 192.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Triggers/Phase2/32x32breakableBlock2:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.9, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.891903, -0.113736, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Triggers/Phase2/movingObject:position:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.7, 1, 1.1, 1.2, 1.24, 1.28),
+"transitions": PackedFloat32Array(2, 0.5, 2, 0.5, 2, 1),
+"update": 0,
+"values": [-32.0, 192.0, 178.0, 186.913, 184.0, 186.913]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Triggers/Phase2/movingObject:position:x")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1, 1.18, 1.2, 1.24, 1.28),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1, 1),
+"update": 0,
+"values": [648.0, 657.0, 654.884, 656.0, 654.884]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Triggers/Phase2/trampolineTrigger:position:y")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.4, 0.96, 1.08, 1.2),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1),
+"update": 0,
+"values": [-72.0, 528.0, 508.0, 528.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Triggers/Phase2/trampolineTrigger2:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.4, 0.9),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-196.0, 304.0]
+}
 
 [sub_resource type="Animation" id="Animation_juttq"]
 resource_name = "2-3"
 length = 1.5
+step = 0.02
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -229,490 +316,294 @@ tracks/6/path = NodePath("FallingBlocks/TopRight:position:y")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.3, 0.8),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
 "values": [-500.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FallingBlocks/Right:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-900.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FallingBlocks/TopPart/TopperPart:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.1, 0.5, 0.6, 0.78, 1),
+"transitions": PackedFloat32Array(2, 1, 0.5, 2, 1),
+"update": 0,
+"values": [-54.0, 64.0, 72.0, 67.0, 96.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FallingBlocks/TopPart/TopperPart:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.1, 0.5, 0.6, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [752.0, 722.0, 706.0, 704.0, 704.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("FallingBlocks/TopPart/TopperPart:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.5, 0.6, 0.78, 1),
+"transitions": PackedFloat32Array(1, 0.5, 1, 1),
+"update": 0,
+"values": [0.0593375, -0.216006, -0.0302587, 0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("FallingBlocks/SmolBranch:position:y")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-596.0, -96.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("FallingBlocks/literally_just_one_block:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-564.0, -64.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Triggers/Phase3/32x32breakableBlock2:position:y")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.36, 0.6, 0.7, 0.76),
+"transitions": PackedFloat32Array(2, 0.5, 1, 1),
+"update": 0,
+"values": [-68.0, 32.0, 28.0, 32.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Triggers/Phase3/movingObject:position:y")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.46, 0.7, 0.8, 0.92),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1),
+"update": 0,
+"values": [-84.0, 12.0, 8.0, 16.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Triggers/Phase4/trampolineTrigger:position:y")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-100.0, 400.0]
+}
+
+[sub_resource type="Animation" id="Animation_71apg"]
+resource_name = "3-4"
+length = 1.5
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FallingBlocks/Midblock:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.1),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [128.0, 128.0, 608.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FallingBlocks/LeftRamp:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [640.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FallingBlocks/LeftRamp:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FallingBlocks/LeftBotBar:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [160.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FallingBlocks/RampyPart:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.0, 0.0, 384.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FallingBlocks/TopPart:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.0, 0.0, 112.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FallingBlocks/TopRight:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FallingBlocks/Right:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [0.0, 64.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FallingBlocks/SmolBranch:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-96.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FallingBlocks/literally_just_one_block:position:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.3, 0.7),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-64.0, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Triggers/Phase4/trampolineTrigger:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.2, 0.58, 0.7, 0.82),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1),
+"update": 0,
+"values": [400.0, 592.0, 580.0, 592.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0viis"]
 _data = {
 "0-1": SubResource("Animation_jspqy"),
 "1-2": SubResource("Animation_4uj4l"),
-"2-3": SubResource("Animation_juttq")
+"2-3": SubResource("Animation_juttq"),
+"3-4": SubResource("Animation_71apg")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5etvo"]
-size = Vector2(256, 256)
-
-[sub_resource type="Resource" id="Resource_8ok30"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(-64, -128)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_oa3rc"]
+[sub_resource type="Resource" id="Resource_e08ii"]
 script = ExtResource("10_ki1uc")
 state_number = 1
-position = Vector2(-64, -128)
-active = true
-activated = false
+position = Vector2(648, -32)
 
-[sub_resource type="Resource" id="Resource_ojvb0"]
+[sub_resource type="Resource" id="Resource_2gilf"]
 script = ExtResource("10_ki1uc")
 state_number = 2
-position = Vector2(-64, -128)
-active = true
-activated = true
+position = Vector2(654.884, 186.913)
 
-[sub_resource type="Resource" id="Resource_cdbba"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(-64, -128)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_0pdkc"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(640, 672)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_3wgpq"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(640, 672)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_o3d1u"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(640, 672)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_3pvhk"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(640, 672)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_5r8oi"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(288, 544)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_v870l"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(288, 544)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_mcorb"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(288, 544)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_8aujf"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(288, 544)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_4yua2"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(96, 528)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_q6g0e"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(96, 528)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_n0o8f"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(96, 528)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_5kxjd"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(96, 528)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_c23cf"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(64, 384)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_vxcpd"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(64, 384)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_pvofc"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(64, 384)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_uq4ym"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(64, 384)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_tglje"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(160, 352)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_phm4g"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(160, 352)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_wfjri"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(160, 352)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_r35i4"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(160, 352)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_lej8b"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(256, 320)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_6vfef"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(256, 320)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_8vclr"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(256, 320)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_pghvb"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(256, 320)
-active = false
-activated = true
-
-[sub_resource type="Resource" id="Resource_a32t8"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(544, 304)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_pon16"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(544, 304)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_gh76w"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(544, 304)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_gmdim"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(544, 304)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_rnjw2"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(704, 192)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_ekaae"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(704, 192)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_v7j8g"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(704, 192)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_sw1rr"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(704, 192)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_oognp"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(608, 192)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_uxseq"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(608, 192)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_ytmmp"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(608, 192)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_5hd78"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(608, 192)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_00hhf"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(649, 192)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_453tj"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(649, 192)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_fpa3k"]
+[sub_resource type="Resource" id="Resource_u0lld"]
 script = ExtResource("10_ki1uc")
 state_number = 3
 position = Vector2(232, 560)
-active = true
-activated = true
 
-[sub_resource type="Resource" id="Resource_h105e"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(512, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_1t35e"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(512, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_5vahr"]
+[sub_resource type="Resource" id="Resource_i0lm3"]
 script = ExtResource("10_ki1uc")
 state_number = 2
-position = Vector2(512, 96)
-active = true
-activated = false
+position = Vector2(912, -84)
 
-[sub_resource type="Resource" id="Resource_7mlee"]
+[sub_resource type="Resource" id="Resource_7bbkh"]
 script = ExtResource("10_ki1uc")
 state_number = 3
-position = Vector2(512, 96)
-active = true
-activated = true
+position = Vector2(912, 16)
 
-[sub_resource type="Resource" id="Resource_6tivw"]
+[sub_resource type="Resource" id="Resource_b67xh"]
 script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(256, 128)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_t7s82"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(256, 128)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_1i4d0"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(256, 128)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_b0bb1"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(256, 128)
-active = true
-activated = true
-
-[sub_resource type="Resource" id="Resource_lo01i"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(896, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_fnr71"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(896, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_cygqm"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(896, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_juxbh"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(896, 96)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_cvq47"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(1056, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_ch067"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(1056, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_y0urp"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(1056, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_uoj1s"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(1056, 96)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_dbcdi"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(1152, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_gvmpl"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(1152, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_ooiih"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(1152, 96)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_g2kjt"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(1152, 96)
-active = true
-activated = false
-
-[sub_resource type="Resource" id="Resource_kusox"]
-script = ExtResource("10_ki1uc")
-state_number = 0
-position = Vector2(0, 0)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_n7265"]
-script = ExtResource("10_ki1uc")
-state_number = 1
-position = Vector2(896, 32)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_dnh82"]
-script = ExtResource("10_ki1uc")
-state_number = 2
-position = Vector2(896, 32)
-active = false
-activated = false
-
-[sub_resource type="Resource" id="Resource_nooad"]
-script = ExtResource("10_ki1uc")
-state_number = 3
-position = Vector2(896, 32)
-active = true
-activated = false
+state_number = 4
+position = Vector2(1080, 368)
 
 [node name="BossLevel" type="Node2D" node_paths=PackedStringArray("player")]
 script = ExtResource("1_jr4v4")
@@ -727,14 +618,12 @@ libraries = {
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = ExtResource("2_e0t7u")
 format = 2
-layer_0/tile_data = PackedInt32Array(1441792, 65539, 0, 1441793, 65539, 0, 1441794, 65539, 0, 1441795, 65539, 0, 1441796, 65539, 0, 1441797, 65539, 0, 1441798, 65539, 0, 1441799, 65539, 0, 1441800, 65539, 0, 1441801, 65539, 0, 1441802, 65539, 0, 1441803, 65539, 0, 1441804, 65539, 0, 1441805, 65539, 0, 1441806, 65539, 0, 1441807, 65539, 0, 1441808, 65539, 0, 1441809, 65539, 0, 1441810, 65539, 0, 1441811, 65539, 0, 1441812, 65539, 0, 1441813, 65539, 0, 1441814, 65539, 0, 1441815, 65539, 0, 1441816, 65539, 0, 1441817, 65539, 0, 1507328, 65539, 1, 1572864, 65539, 1, 1507329, 65539, 1, 1572865, 65539, 1, 1507330, 65539, 1, 1572866, 65539, 1, 1507331, 65539, 1, 1572867, 65539, 1, 1507332, 65539, 1, 1572868, 65539, 1, 1507333, 65539, 1, 1572869, 65539, 1, 1507334, 65539, 1, 1572870, 65539, 1, 1507335, 65539, 1, 1572871, 65539, 1, 1507336, 65539, 1, 1572872, 65539, 1, 1507337, 65539, 1, 1572873, 65539, 1, 1507338, 65539, 1, 1572874, 65539, 1, 1507339, 65539, 1, 1572875, 65539, 1, 1507340, 65539, 1, 1572876, 65539, 1, 1507341, 65539, 1, 1572877, 65539, 1, 1507342, 65539, 1, 1572878, 65539, 1, 1507343, 65539, 1, 1572879, 65539, 1, 1507344, 65539, 1, 1572880, 65539, 1, 1507345, 65539, 1, 1572881, 65539, 1, 1507346, 65539, 1, 1572882, 65539, 1, 1507347, 65539, 1, 1572883, 65539, 1, 1507348, 65539, 1, 1572884, 65539, 1, 1507349, 65539, 1, 1572885, 65539, 1, 1507350, 65539, 1, 1572886, 65539, 1, 1507351, 65539, 1, 1572887, 65539, 1, 1507352, 65539, 1, 1572888, 65539, 1, 1507353, 65539, 1, 1572889, 65539, 1, 0, 131075, 1, 65536, 131075, 1, 131072, 131075, 1, 196608, 131075, 1, 262144, 131075, 1, 327680, 131075, 1, 393216, 131075, 1, 458752, 131075, 1, 524288, 131075, 1, 589824, 131075, 1, 655360, 131075, 1, 720896, 131075, 1, 786432, 65539, 1, 851968, 65539, 1, 917504, 65539, 1, 983040, 65539, 1, 1048576, 131075, 1, 1114112, 131075, 2, 1507327, 65539, 1, 1441791, 131075, 1, 1376255, 131075, 1, 1310719, 131075, 1, 1245183, 131075, 1, 1179647, 65539, 1, 1114111, 65539, 1, 1048575, 65539, 1, 983039, 65539, 1, 917503, 65539, 1, 851967, 65539, 1, 786431, 65539, 1, 720895, 65539, 1, 655359, 65539, 1, 589823, 65539, 1, 524287, 65539, 1, 458751, 65539, 1, 393215, 65539, 1, 327679, 65539, 1, 262143, 65539, 1, 196607, 65539, 1, 131071, 65539, 1, 65535, 65539, 1, 851969, 65539, 1, 786433, 65539, 0, 917505, 65539, 1, 983041, 196611, 4, 1441818, 65539, 0, 1441819, 65539, 0, 1441820, 65539, 0, 1441821, 65539, 0, 1507354, 65539, 1, 1507355, 65539, 1, 1507356, 65539, 1, 1507357, 65539, 1, 1572893, 65539, 1, 1572892, 65539, 1, 1572891, 65539, 1, 1572890, 65539, 1, 1572863, 65539, 1, 1638399, 65539, 1, 1441822, 65539, 0, 1507358, 65539, 1, 1441823, 65539, 0, 1507359, 65539, 1, 1441824, 65539, 0, 1507360, 65539, 1, 1441825, 65539, 0, 1507361, 65539, 1, 1441826, 65539, 0, 1507362, 65539, 1, 1441827, 65539, 0, 1507363, 65539, 1, 1441828, 65539, 0, 1507364, 65539, 1, 1441829, 65539, 0, 1507365, 65539, 1, 1441830, 65539, 0, 1507366, 65539, 1, 1572894, 65539, 1, 1572895, 65539, 1, 1572896, 65539, 1, 1572897, 65539, 1, 1572898, 65539, 1, 1572899, 65539, 1, 1572900, 65539, 1, 1572901, 65539, 1, 1572902, 65539, 1, 786471, 3, 1, 852007, 3, 1, 917543, 3, 1, 983079, 3, 1, 1048615, 3, 1, 1114151, 3, 1, 1179687, 3, 1, 1245223, 3, 1, 1310759, 3, 1, 1376295, 3, 1, 1441831, 851971, 3, 1507367, 65539, 1, 1572903, 65539, 1, -1, 65539, 1, -65536, 131075, 1, -65537, 65539, 1, -131072, 131075, 1, 39, 3, 1, 40, 65539, 1, 65575, 3, 1, 65576, 65539, 1, 131111, 3, 1, 131112, 65539, 1, 196647, 3, 1, 196648, 65539, 1, 262183, 3, 1, 262184, 65539, 1, 327719, 3, 1, 327720, 65539, 1, 393255, 3, 1, 393256, 65539, 1, 458791, 3, 1, 458792, 65539, 1, 524327, 3, 1, 524328, 65539, 1, 589863, 3, 1, 589864, 65539, 1, 655399, 3, 1, 655400, 65539, 1, 720935, 3, 1, 720936, 65539, 1, 786472, 65539, 1, 852008, 65539, 1, 917544, 65539, 1, 983080, 65539, 1, 1048616, 65539, 1, 1114152, 65539, 1, 1179688, 65539, 1, 1245224, 65539, 1, 1310760, 65539, 1, 1376296, 65539, 1, 1441832, 65539, 1, 1507368, 65539, 1, 1572904, 65539, 1, -65497, 3, 1, -65496, 65539, 1, -131033, 3, 1, -131032, 65539, 1)
+layer_0/tile_data = PackedInt32Array(1441792, 65539, 0, 1441793, 65539, 0, 1441794, 65539, 0, 1441795, 65539, 0, 1441796, 65539, 0, 1441797, 65539, 0, 1441798, 65539, 0, 1441799, 65539, 0, 1441800, 65539, 0, 1441801, 65539, 0, 1441802, 65539, 0, 1441803, 65539, 0, 1441804, 65539, 0, 1441805, 65539, 0, 1441806, 65539, 0, 1441807, 65539, 0, 1441808, 65539, 0, 1441809, 65539, 0, 1441810, 65539, 0, 1441811, 65539, 0, 1441812, 65539, 0, 1441813, 65539, 0, 1441814, 65539, 0, 1441815, 65539, 0, 1441816, 65539, 0, 1441817, 65539, 0, 1507328, 65539, 1, 1572864, 65539, 1, 1507329, 65539, 1, 1572865, 65539, 1, 1507330, 65539, 1, 1572866, 65539, 1, 1507331, 65539, 1, 1572867, 65539, 1, 1507332, 65539, 1, 1572868, 65539, 1, 1507333, 65539, 1, 1572869, 65539, 1, 1507334, 65539, 1, 1572870, 65539, 1, 1507335, 65539, 1, 1572871, 65539, 1, 1507336, 65539, 1, 1572872, 65539, 1, 1507337, 65539, 1, 1572873, 65539, 1, 1507338, 65539, 1, 1572874, 65539, 1, 1507339, 65539, 1, 1572875, 65539, 1, 1507340, 65539, 1, 1572876, 65539, 1, 1507341, 65539, 1, 1572877, 65539, 1, 1507342, 65539, 1, 1572878, 65539, 1, 1507343, 65539, 1, 1572879, 65539, 1, 1507344, 65539, 1, 1572880, 65539, 1, 1507345, 65539, 1, 1572881, 65539, 1, 1507346, 65539, 1, 1572882, 65539, 1, 1507347, 65539, 1, 1572883, 65539, 1, 1507348, 65539, 1, 1572884, 65539, 1, 1507349, 65539, 1, 1572885, 65539, 1, 1507350, 65539, 1, 1572886, 65539, 1, 1507351, 65539, 1, 1572887, 65539, 1, 1507352, 65539, 1, 1572888, 65539, 1, 1507353, 65539, 1, 1572889, 65539, 1, 0, 131075, 1, 65536, 131075, 1, 131072, 131075, 1, 196608, 131075, 1, 262144, 131075, 1, 327680, 131075, 1, 393216, 131075, 1, 458752, 131075, 1, 524288, 131075, 1, 589824, 131075, 1, 655360, 131075, 1, 720896, 131075, 1, 786432, 65539, 1, 851968, 65539, 1, 917504, 65539, 1, 983040, 65539, 1, 1048576, 131075, 1, 1114112, 131075, 2, 1507327, 65539, 1, 1441791, 131075, 1, 1376255, 131075, 1, 1310719, 131075, 1, 1245183, 131075, 1, 1179647, 65539, 1, 1114111, 65539, 1, 1048575, 65539, 1, 983039, 65539, 1, 917503, 65539, 1, 851967, 65539, 1, 786431, 65539, 1, 720895, 65539, 1, 655359, 65539, 1, 589823, 65539, 1, 524287, 65539, 1, 458751, 65539, 1, 393215, 65539, 1, 327679, 65539, 1, 262143, 65539, 1, 196607, 65539, 1, 131071, 65539, 1, 65535, 65539, 1, 851969, 65539, 1, 786433, 65539, 0, 917505, 65539, 1, 983041, 196611, 4, 1441818, 65539, 0, 1441819, 65539, 0, 1441820, 65539, 0, 1441821, 131075, 0, 1507354, 65539, 1, 1507355, 65539, 1, 1507356, 65539, 1, 1507357, 786435, 3, 1572893, 65539, 1, 1572892, 65539, 1, 1572891, 65539, 1, 1572890, 65539, 1, 1572863, 65539, 1, 1638399, 65539, 1, 1507358, 65539, 0, 1507359, 65539, 0, 1441824, 3, 0, 1507360, 851971, 3, 1441825, 65539, 0, 1507361, 65539, 1, 1441826, 65539, 0, 1507362, 65539, 1, 1441827, 65539, 0, 1507363, 65539, 1, 1441828, 65539, 0, 1507364, 65539, 1, 1441829, 65539, 0, 1507365, 65539, 1, 1441830, 65539, 0, 1507366, 65539, 1, 1572894, 65539, 1, 1572895, 65539, 1, 1572896, 65539, 1, 1572897, 65539, 1, 1572898, 65539, 1, 1572899, 65539, 1, 1572900, 65539, 1, 1572901, 65539, 1, 1572902, 65539, 1, 786471, 3, 1, 852007, 3, 1, 917543, 3, 1, 983079, 3, 1, 1048615, 3, 1, 1114151, 3, 1, 1179687, 3, 1, 1245223, 3, 1, 1310759, 3, 1, 1376295, 3, 1, 1441831, 851971, 3, 1507367, 65539, 1, 1572903, 65539, 1, -1, 65539, 1, -65536, 131075, 1, -65537, 65539, 1, -131072, 131075, 1, 39, 3, 1, 40, 65539, 1, 65575, 3, 1, 65576, 65539, 1, 131111, 3, 1, 131112, 65539, 1, 196647, 3, 1, 196648, 65539, 1, 262183, 3, 1, 262184, 65539, 1, 327719, 3, 1, 327720, 65539, 1, 393255, 3, 1, 393256, 65539, 1, 458791, 3, 1, 458792, 65539, 1, 524327, 3, 1, 524328, 65539, 1, 589863, 3, 1, 589864, 65539, 1, 655399, 3, 1, 655400, 65539, 1, 720935, 3, 1, 720936, 65539, 1, 786472, 65539, 1, 852008, 65539, 1, 917544, 65539, 1, 983080, 65539, 1, 1048616, 65539, 1, 1114152, 65539, 1, 1179688, 65539, 1, 1245224, 65539, 1, 1310760, 65539, 1, 1376296, 65539, 1, 1441832, 65539, 1, 1507368, 65539, 1, 1572904, 65539, 1, -65497, 3, 1, -65496, 65539, 1, -131033, 3, 1, -131032, 65539, 1)
 
 [node name="TestFinalLayout" parent="." instance=ExtResource("3_8sf5b")]
-visible = true
 position = Vector2(1467, -34)
 
 [node name="TestFinalLayout2" parent="." instance=ExtResource("4_rfhlj")]
-visible = true
 modulate = Color(1, 1, 0, 1)
 position = Vector2(1467, -34)
 
@@ -745,7 +634,7 @@ position = Vector2(1467, -34)
 [node name="rigidPlayer" parent="." instance=ExtResource("3_37a51")]
 position = Vector2(103, 690)
 deathBounceRequirement = 10
-BossPhasePositions = Array[Vector2]([Vector2(55, 688), Vector2(700, 688), Vector2(338, 560), Vector2(164, 144)])
+BossPhasePositions = Array[Vector2]([Vector2(55, 688), Vector2(700, 688), Vector2(338, 560), Vector2(164, 144), Vector2(1127, 592)])
 
 [node name="CenterPosition" type="Marker2D" parent="."]
 position = Vector2(320, 144)
@@ -770,32 +659,13 @@ offset_bottom = 241.0
 theme_override_font_sizes/font_size = 41
 text = "BOSS STATE: 0"
 
-[node name="BossStateTrigger" type="Area2D" parent="."]
-position = Vector2(697, 657)
-script = ExtResource("6_n7alh")
-
-[node name="Box" type="CollisionShape2D" parent="BossStateTrigger"]
-shape = SubResource("RectangleShape2D_5etvo")
-
-[node name="BossStateTrigger2" type="Area2D" parent="."]
-position = Vector2(244, 461)
-script = ExtResource("6_n7alh")
-state_number = 2
-
-[node name="Box" type="CollisionShape2D" parent="BossStateTrigger2"]
-shape = SubResource("RectangleShape2D_5etvo")
-
-[node name="BossStateTrigger3" type="Area2D" parent="."]
-position = Vector2(183, 51)
-script = ExtResource("6_n7alh")
-state_number = 3
-
-[node name="Box" type="CollisionShape2D" parent="BossStateTrigger3"]
-shape = SubResource("RectangleShape2D_5etvo")
+[node name="BossStateTrigger" parent="." instance=ExtResource("9_ryr6l")]
+position = Vector2(704, 657)
 
 [node name="FallingBlocks" type="Node2D" parent="."]
 
 [node name="Midblock" type="TileMap" parent="FallingBlocks"]
+z_index = -1
 tile_set = ExtResource("2_e0t7u")
 format = 2
 layer_0/tile_data = PackedInt32Array(131097, 3, 1, 196633, 196611, 1, 262169, 196611, 1, 327705, 196611, 1, 393241, 196611, 1, 458777, 196611, 1, 524313, 196611, 1, 589849, 196611, 1, 655385, 196611, 1, 720921, 196611, 1, 786457, 196611, 1, 851993, 196611, 1, 917529, 196611, 1, 983065, 196611, 1, 1048601, 3, 1, 1114137, 3, 2, 131098, 65539, 2, 327706, 589827, 1, 393242, 589827, 2, 524314, 458755, 1, 589850, 458755, 2, 655386, 327683, 11, 786458, 393219, 1, 851994, 393219, 2, 917530, 458755, 11, 1048602, 65539, 0, 1114138, 65539, 2, 131099, 65539, 2, 262171, 589827, 1, 327707, 589827, 2, 458779, 458755, 1, 524315, 458755, 2, 589851, 327683, 11, 851995, 393219, 1, 917531, 393219, 2, 983067, 458755, 11, 1048603, 65539, 0, 1114139, 65539, 2, 131100, 65539, 2, 196636, 589827, 1, 262172, 589827, 2, 393244, 458755, 1, 458780, 458755, 2, 524316, 327683, 11, 917532, 393219, 1, 983068, 393219, 2, 1048604, 65539, 0, 1114140, 65539, 2, 131101, 65539, 1, 196637, 3, 1, 262173, 3, 1, 327709, 3, 1, 393245, 3, 1, 458781, 3, 1, 524317, 3, 1, 589853, 3, 1, 655389, 3, 1, 720925, 3, 1, 786461, 3, 1, 851997, 3, 1, 917533, 3, 1, 983069, 3, 1, 1048605, 65539, 1, 1114141, 65539, 2, 1179677, 720899, 15, 1179676, 720899, 15, 1179675, 720899, 15, 1179674, 720899, 15, 1179673, 720899, 15, 1245209, 720899, 15, 1310745, 720899, 15, 1310746, 720899, 15, 1245210, 720899, 15, 1245211, 720899, 15, 1245212, 720899, 15, 1245213, 720899, 15, 1310749, 720899, 15, 1310748, 720899, 15, 1376284, 720899, 15, 1376283, 720899, 15, 1376282, 720899, 15, 1376281, 720899, 15, 1376285, 720899, 15, 1310747, 720899, 15)
@@ -811,7 +681,7 @@ layer_0/tile_data = PackedInt32Array(65537, 65539, 2, 65538, 65539, 2, -131074, 
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(-64, -128)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_8ok30"), SubResource("Resource_oa3rc"), SubResource("Resource_ojvb0"), SubResource("Resource_cdbba")])
+activeState = 1
 
 [node name="Polygon2D" parent="FallingBlocks/LeftRamp/64x32breakableBlock" index="0"]
 z_index = 0
@@ -821,47 +691,147 @@ tile_set = ExtResource("2_e0t7u")
 format = 2
 layer_0/tile_data = PackedInt32Array(917504, 3, 1, 983040, 196611, 1, 1048576, 196611, 1, 1114112, 196611, 2, 917505, 196611, 4, 917506, 262147, 4, 786432, 655363, 3, 720896, 196611, 1, 786433, 65539, 0, 786434, 65539, 0, 786444, 3, 0, 786445, 131075, 0, 851981, 131075, 2, 851980, 65539, 2, 851979, 327683, 0, 851970, 262147, 3, 851969, 65539, 1, 851968, 3, 1, 786435, 65539, 0, 851971, 65539, 2, 786436, 65539, 0, 851972, 65539, 2, 786437, 131075, 0, 851973, 65539, 2, 851974, 327683, 0, 851975, 327683, 0, 786440, 196611, 0, 851976, 65539, 2, 851977, 327683, 0, 851978, 327683, 0)
 
+[node name="BossStateTrigger2" parent="FallingBlocks/LeftBotBar" instance=ExtResource("9_ryr6l")]
+position = Vector2(198, 295)
+state_number = 2
+metadata/_edit_group_ = true
+
+[node name="button" parent="FallingBlocks/LeftBotBar/BossStateTrigger2" index="1"]
+position = Vector2(122, 110)
+
 [node name="LeftMidBar" type="TileMap" parent="FallingBlocks"]
 tile_set = ExtResource("2_e0t7u")
 format = 2
 layer_0/tile_data = PackedInt32Array(786436, 65539, 0, 851972, 65539, 2, 786437, 65539, 0, 851973, 65539, 2, 786438, 131075, 0, 851974, 131075, 2, 786440, 3, 0, 851976, 3, 2, 786441, 65539, 0, 851977, 65539, 2, 786442, 65539, 0, 851978, 65539, 2, 786443, 65539, 0, 851979, 65539, 2, 786444, 65539, 0, 851980, 65539, 2, 786445, 65539, 0, 851981, 65539, 2, 786446, 65539, 0, 851982, 196611, 4, 786432, 655363, 3, 851968, 3, 1, 917504, 3, 1, 983040, 3, 1, 1048576, 196611, 1, 1114112, 196611, 2, 786433, 65539, 0, 851969, 65539, 1, 917505, 65539, 1, 983041, 196611, 4, 720911, 131075, 3, 786447, 131075, 4, 851983, 262147, 12, 720912, 196611, 3, 786448, 327683, 11, 655377, 589827, 3, 720913, 589827, 2)
 
 [node name="RampyPart" type="TileMap" parent="FallingBlocks"]
+z_index = -1
 position = Vector2(0, -500)
 tile_set = ExtResource("2_e0t7u")
 format = 2
 layer_0/tile_data = PackedInt32Array(589836, 655363, 0, 589837, 327683, 0, 589838, 327683, 0, 589839, 393219, 0, 524307, 589827, 2, 458772, 589827, 2, 524310, 458755, 1, 589834, 131075, 3, 589835, 196611, 3, 458771, 589827, 1, 393236, 589827, 1, 393237, 393219, 0, 458776, 458755, 2, 458775, 458755, 1, 524311, 458755, 2, 589846, 458755, 2, 589845, 196611, 3, 655381, 65539, 1, 655380, 131075, 4, 655382, 262147, 13, 589847, 262147, 13, 655383, 262147, 14, 524312, 262147, 13, 589848, 262147, 14, 589844, 131075, 3, 655379, 720899, 6, 720916, 3, 2, 720918, 262147, 12, 720917, 327683, 13, 655370, 393219, 5, 655371, 393219, 13, 655372, 262147, 4, 393240, 458755, 1)
 
+[node name="invisibleBlock" parent="FallingBlocks/RampyPart" instance=ExtResource("14_h3ox1")]
+z_index = -2
+position = Vector2(704, 192)
+show_button = false
+activeState = 2
+
+[node name="Polygon2D" parent="FallingBlocks/RampyPart/invisibleBlock" index="0"]
+z_index = -3
+z_as_relative = true
+
+[node name="Sprite2D" parent="FallingBlocks/RampyPart/invisibleBlock/StaticBody2D/CollisionShape2D" index="0"]
+z_index = -4
+z_as_relative = true
+
 [node name="TopPart" type="TileMap" parent="FallingBlocks"]
 position = Vector2(0, -500)
 tile_set = ExtResource("2_e0t7u")
 format = 2
-layer_0/tile_data = PackedInt32Array(262157, 65539, 0, 262158, 65539, 0, 262159, 131075, 0, 262156, 65539, 0, 131092, 65539, 0, 131093, 65539, 0, 131091, 196611, 3, 262165, 65539, 2, 262164, 65539, 2, 262163, 65539, 2, 262162, 3, 2, 131090, 131075, 3, 196626, 131075, 7, 196627, 65539, 1, 262167, 65539, 2, 262166, 65539, 2, 196628, 65539, 1, 196629, 65539, 1, 196630, 65539, 1, 196631, 65539, 1, 196632, 65539, 1, 262168, 65539, 2, 131097, 393219, 1, 196633, 131075, 1, 262169, 65539, 2, 327708, 65539, 2, 327707, 3, 2, 262171, 65539, 0, 262170, 327683, 0, 327684, 65537, 0, 327685, 65537, 0, 327686, 65537, 0, 262151, 196609, 0, 262147, 196609, 0, 327683, 65537, 1, 327687, 65537, 1, 262155, 65539, 0, 262154, 3, 0, 131094, 65539, 0, 131095, 65539, 0, 131096, 65539, 0, 262172, 65539, 0, 262173, 65539, 0, 327709, 131075, 2, 262174, 327683, 0, 262175, 327683, 0, 262176, 327683, 0, 262177, 393219, 0)
+layer_0/tile_data = PackedInt32Array(262157, 65539, 0, 262158, 65539, 0, 262159, 131075, 0, 262156, 65539, 0, 131092, 131075, 0, 131091, 196611, 3, 262165, 65539, 2, 262164, 65539, 2, 262163, 65539, 2, 262162, 3, 2, 131090, 131075, 3, 196626, 131075, 7, 196627, 65539, 1, 262167, 65539, 2, 262166, 65539, 2, 196628, 786435, 3, 196629, 65539, 0, 196630, 65539, 0, 196631, 851971, 3, 196632, 65539, 1, 262168, 65539, 2, 131097, 393219, 1, 196633, 131075, 1, 262169, 65539, 2, 327708, 65539, 2, 327707, 3, 2, 262171, 65539, 0, 262170, 327683, 0, 327684, 327683, 0, 327685, 327683, 0, 327686, 327683, 0, 262151, 196611, 0, 262147, 196611, 0, 327683, 786435, 1, 262155, 65539, 0, 262154, 3, 0, 131095, 3, 0, 131096, 65539, 0, 262172, 65539, 0, 262173, 65539, 0, 327709, 131075, 2, 262174, 327683, 0, 262175, 327683, 0, 262176, 327683, 0, 262177, 393219, 0, 327687, 851971, 1)
+
+[node name="BossStateTrigger2" parent="FallingBlocks/TopPart" instance=ExtResource("9_ryr6l")]
+position = Vector2(41, 60)
+state_number = 3
+metadata/_edit_group_ = true
+
+[node name="button" parent="FallingBlocks/TopPart/BossStateTrigger2" index="1"]
+position = Vector2(119, 89)
+
+[node name="RightSlopeInvisibleBlock3" parent="FallingBlocks/TopPart" instance=ExtResource("13_argqi")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(512, 96)
+show_button = false
+activeState = 2
+
+[node name="invisibleBlock2" parent="FallingBlocks/TopPart" instance=ExtResource("14_h3ox1")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(256, 128)
+show_button = false
+activeState = 2
+
+[node name="RightSlopeInvisibleBlock" parent="FallingBlocks/TopPart" instance=ExtResource("13_argqi")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(160, 128)
+show_button = false
+activeState = 3
+
+[node name="LeftSlopeInvisibleBlock" parent="FallingBlocks/TopPart" instance=ExtResource("16_wi2gq")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(896, 96)
+show_button = false
+activeState = 3
+
+[node name="TopperPart" type="TileMap" parent="FallingBlocks/TopPart"]
+position = Vector2(752, -54)
+rotation = 0.0593375
+tile_set = ExtResource("2_e0t7u")
+format = 2
+layer_0/tile_data = PackedInt32Array(-1, 262147, 0, -65536, 393219, 0)
+
+[node name="literally_just_one_block" type="TileMap" parent="FallingBlocks"]
+z_index = -1
+position = Vector2(0, -564)
+tile_set = ExtResource("2_e0t7u")
+format = 2
+layer_0/tile_data = PackedInt32Array(852003, 196611, 1, 917539, 196611, 2)
 
 [node name="TopRight" type="TileMap" parent="FallingBlocks"]
+z_index = -1
 position = Vector2(0, -500)
 tile_set = ExtResource("2_e0t7u")
 format = 2
-layer_0/tile_data = PackedInt32Array(262182, 65539, 0, 262181, 65539, 0, 262183, 851971, 3, 393252, 3, 1, 458787, 131075, 4, 458786, 196611, 3, 655399, 3, 1, 720935, 3, 1, 786471, 3, 1, 852007, 3, 1, 917543, 3, 1, 983079, 3, 1, 1048615, 3, 1, 1114151, 3, 1, 1179687, 3, 1, 1245223, 3, 1, 1310759, 3, 1, 1376295, 3, 1, 393251, 131075, 3, 458785, 131075, 3, 65575, 3, 1, 131111, 3, 1, 196647, 3, 1, 262180, 3, 0, 589863, 3, 1, 524327, 851971, 2, 458791, 65539, 1, 393255, 65539, 1, 327719, 65539, 1, 327717, 65539, 1, 327716, 3, 1, 327718, 65539, 1, 393254, 65539, 1, 393253, 65539, 1, 524321, 393219, 5, 524322, 393219, 13, 524323, 393219, 13, 524324, 393219, 13, 524325, 393219, 13, 524326, 458755, 4, 458788, 65539, 1, 458789, 65539, 1, 458790, 65539, 1, 655390, 65539, 1, 720926, 65539, 1, 655391, 65539, 4, 720927, 65539, 1, 655392, 3, 3, 720928, 131075, 1, 720931, 3, 0, 720932, 131075, 0, 786462, 327683, 10, 786463, 65539, 2, 786464, 655363, 1, 786465, 327683, 0, 786466, 327683, 0, 786467, 720899, 1, 786468, 196611, 4, 589854, 3, 3, 589855, 65539, 3, 851998, 327683, 11)
+layer_0/tile_data = PackedInt32Array(262182, 65539, 0, 262181, 65539, 0, 262183, 851971, 3, 393252, 3, 1, 458787, 131075, 4, 458786, 196611, 3, 655399, 3, 1, 720935, 3, 1, 786471, 3, 1, 852007, 3, 1, 917543, 3, 1, 983079, 3, 1, 1048615, 3, 1, 1114151, 3, 1, 1179687, 3, 1, 1245223, 3, 1, 1310759, 3, 1, 1376295, 3, 1, 393251, 131075, 3, 458785, 131075, 3, 65575, 3, 1, 131111, 3, 1, 196647, 3, 1, 262180, 3, 0, 589863, 3, 1, 524327, 851971, 2, 458791, 65539, 1, 393255, 65539, 1, 327719, 65539, 1, 327717, 65539, 1, 327716, 3, 1, 327718, 65539, 1, 393254, 65539, 1, 393253, 65539, 1, 524321, 393219, 5, 524322, 393219, 13, 524323, 393219, 13, 524324, 393219, 13, 524325, 393219, 13, 524326, 458755, 4, 458788, 65539, 1, 458789, 65539, 1, 458790, 65539, 1, 655390, 65539, 1, 720926, 65539, 1, 655391, 65539, 4, 720927, 65539, 1, 655392, 3, 3, 720928, 131075, 1, 720931, 3, 0, 720932, 131075, 0, 786462, 65539, 2, 786463, 65539, 2, 786464, 655363, 1, 786465, 327683, 0, 786466, 327683, 0, 786467, 720899, 1, 786468, 196611, 4, 589854, 3, 3, 589855, 65539, 3, 786461, 3, 2, 720925, 3, 1, 655389, 3, 1, 589853, 3, 1)
+
+[node name="RightSlopebreakableBlock" parent="FallingBlocks/TopRight" instance=ExtResource("18_5wfbk")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(1056, 96)
+show_button = false
+activeState = 3
+
+[node name="32x32breakableBlock" parent="FallingBlocks/TopRight" instance=ExtResource("9_5lj4m")]
+modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(1152, 96)
+show_button = false
+activeState = 3
 
 [node name="Right" type="TileMap" parent="FallingBlocks"]
+z_index = -1
+position = Vector2(0, -900)
 tile_set = ExtResource("2_e0t7u")
 format = 2
-layer_0/tile_data = PackedInt32Array(1310752, 3, 1, 1310753, 65539, 1, 1310754, 65539, 1, 1310755, 65539, 1, 1310756, 65539, 1, 1310757, 65539, 1, 1048608, 196609, 0, 1114144, 65537, 1, 1179680, 65537, 2, 1245216, 3, 1, 1114145, 65537, 0, 1179681, 65537, 2, 1245217, 65539, 1, 1114146, 65537, 0, 1179682, 65537, 2, 1245218, 65539, 1, 1114147, 65537, 0, 1179683, 65537, 2, 1245219, 65539, 1, 1048612, 196609, 0, 1114148, 65537, 1, 1179684, 65537, 2, 1245220, 65539, 1, 1048613, 65539, 0, 1114149, 65539, 1, 1179685, 65539, 1, 1245221, 65539, 1, 1048614, 65539, 0, 1048615, 65539, 0, 1376288, 3, 1, 1376289, 65539, 1, 1376290, 65539, 1, 1376291, 65539, 1, 1376292, 65539, 1, 1376293, 65539, 1, 1376294, 65539, 1, 1310758, 65539, 1, 1310759, 65539, 1, 1376295, 65539, 1, 1245223, 65539, 1, 1179687, 65539, 1, 1179686, 65539, 1, 1114150, 65539, 1, 1245222, 65539, 1, 1114151, 65539, 1)
+layer_0/tile_data = PackedInt32Array(1310752, 3, 1, 1310753, 65539, 1, 1310754, 65539, 1, 1310755, 65539, 1, 1310756, 65539, 1, 1310757, 65539, 1, 1048608, 196611, 0, 1114144, 655363, 3, 1179680, 3, 1, 1245216, 3, 1, 1114145, 65539, 0, 1179681, 65539, 1, 1245217, 65539, 1, 1114146, 65539, 0, 1179682, 65539, 1, 1245218, 65539, 1, 1179683, 65539, 1, 1245219, 65539, 1, 1179684, 65539, 1, 1245220, 65539, 1, 1048613, 3, 0, 1114149, 851971, 3, 1179685, 65539, 1, 1245221, 65539, 1, 1048614, 65539, 0, 1048615, 65539, 0, 1376288, 3, 1, 1376289, 65539, 1, 1376290, 65539, 1, 1376291, 65539, 1, 1376292, 65539, 1, 1376293, 65539, 1, 1376294, 65539, 1, 1310758, 65539, 1, 1310759, 65539, 1, 1376295, 65539, 1, 1245223, 65539, 1, 1179687, 65539, 1, 1179686, 65539, 1, 1114150, 65539, 1, 1245222, 65539, 1, 1114151, 65539, 1, 1441824, 3, 2, 1441825, 65539, 2, 1441826, 65539, 2, 1441827, 65539, 2, 1441828, 65539, 2, 1441829, 65539, 2, 1441830, 65539, 2, 1441831, 65539, 2, 1114148, 65539, 0, 1114147, 65539, 0)
 
-[node name="literally_just_one_block" type="TileMap" parent="FallingBlocks"]
-visible = false
-tile_set = ExtResource("2_e0t7u")
-format = 2
-layer_0/tile_data = PackedInt32Array(852003, 131075, 2)
+[node name="BossStateTrigger2" parent="FallingBlocks/Right" instance=ExtResource("9_ryr6l")]
+position = Vector2(1041, 492)
+state_number = 4
+metadata/_edit_group_ = true
+
+[node name="Box" parent="FallingBlocks/Right/BossStateTrigger2" index="0"]
+position = Vector2(24, 159)
+
+[node name="button" parent="FallingBlocks/Right/BossStateTrigger2" index="1"]
+position = Vector2(111, 40)
 
 [node name="SmolBranch" type="TileMap" parent="FallingBlocks"]
-visible = false
+z_index = -2
+position = Vector2(0, -596)
 tile_set = ExtResource("2_e0t7u")
 format = 2
-layer_0/tile_data = PackedInt32Array(852003, 131075, 2, 983069, 262147, 0, 983070, 327683, 0, 983071, 327683, 0, 983072, 393219, 0)
+layer_0/tile_data = PackedInt32Array(983069, 262147, 0, 983070, 327683, 0, 983071, 327683, 0, 983072, 393219, 0)
+
+[node name="invisibleBlock" parent="FallingBlocks/SmolBranch" instance=ExtResource("14_h3ox1")]
+position = Vector2(1056, 480)
+activeState = 4
 
 [node name="Triggers" type="Node2D" parent="."]
+
+[node name="RightSlopebreakableBlock" parent="Triggers" instance=ExtResource("18_5wfbk")]
+position = Vector2(896, 672)
+
+[node name="TriggerKeySprite" parent="Triggers/RightSlopebreakableBlock" index="1"]
+position = Vector2(14, 5)
 
 [node name="Phase1" type="Node2D" parent="Triggers"]
 
@@ -869,7 +839,7 @@ layer_0/tile_data = PackedInt32Array(852003, 131075, 2, 983069, 262147, 0, 98307
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(640, 672)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_0pdkc"), SubResource("Resource_3wgpq"), SubResource("Resource_o3d1u"), SubResource("Resource_3pvhk")])
+activeState = 1
 
 [node name="TriggerKeySprite" parent="Triggers/Phase1/LeftSlopeInvisibleBlock" index="1"]
 position = Vector2(39, 1)
@@ -880,97 +850,87 @@ position = Vector2(39, 1)
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(288, 544)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_5r8oi"), SubResource("Resource_v870l"), SubResource("Resource_mcorb"), SubResource("Resource_8aujf")])
+activeState = 2
 
 [node name="trampolineTrigger" parent="Triggers/Phase2" instance=ExtResource("11_kq7b2")]
 modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(96, 528)
+position = Vector2(96, -72)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_4yua2"), SubResource("Resource_q6g0e"), SubResource("Resource_n0o8f"), SubResource("Resource_5kxjd")])
+activeState = 2
 
 [node name="invisibleBlock3" parent="Triggers/Phase2" instance=ExtResource("14_h3ox1")]
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(64, 384)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_c23cf"), SubResource("Resource_vxcpd"), SubResource("Resource_pvofc"), SubResource("Resource_uq4ym")])
+activeState = 2
 
 [node name="RightSlopeInvisibleBlock" parent="Triggers/Phase2" instance=ExtResource("13_argqi")]
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(160, 352)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_tglje"), SubResource("Resource_phm4g"), SubResource("Resource_wfjri"), SubResource("Resource_r35i4")])
+activeState = 2
 
 [node name="RightSlopeInvisibleBlock2" parent="Triggers/Phase2" instance=ExtResource("13_argqi")]
 modulate = Color(0.501961, 1, 1, 0.203922)
 position = Vector2(256, 320)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_lej8b"), SubResource("Resource_6vfef"), SubResource("Resource_8vclr"), SubResource("Resource_pghvb")])
+activeState = 2
+optional = true
 
 [node name="trampolineTrigger2" parent="Triggers/Phase2" instance=ExtResource("11_kq7b2")]
 modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(544, 304)
+position = Vector2(544, -196)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_a32t8"), SubResource("Resource_pon16"), SubResource("Resource_gh76w"), SubResource("Resource_gmdim")])
-
-[node name="invisibleBlock" parent="Triggers/Phase2" instance=ExtResource("14_h3ox1")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(704, 192)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_rnjw2"), SubResource("Resource_ekaae"), SubResource("Resource_v7j8g"), SubResource("Resource_sw1rr")])
+activeState = 2
 
 [node name="32x32breakableBlock2" parent="Triggers/Phase2" instance=ExtResource("9_5lj4m")]
 modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(608, 192)
+position = Vector2(640, -128)
+rotation = 0.891903
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_oognp"), SubResource("Resource_uxseq"), SubResource("Resource_ytmmp"), SubResource("Resource_5hd78")])
+activeState = 2
 
-[node name="SecurityBall" parent="Triggers/Phase2" instance=ExtResource("15_5p44r")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(649, 192)
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_00hhf"), SubResource("Resource_453tj"), SubResource("Resource_fpa3k")])
-
-[node name="RightSlopeInvisibleBlock3" parent="Triggers/Phase2" instance=ExtResource("13_argqi")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(512, 96)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_h105e"), SubResource("Resource_1t35e"), SubResource("Resource_5vahr"), SubResource("Resource_7mlee")])
-
-[node name="invisibleBlock2" parent="Triggers/Phase2" instance=ExtResource("14_h3ox1")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(256, 128)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_6tivw"), SubResource("Resource_t7s82"), SubResource("Resource_1i4d0"), SubResource("Resource_b0bb1")])
+[node name="movingObject" parent="Triggers/Phase2" instance=ExtResource("19_k2624")]
+position = Vector2(648, -32)
+collision_mask = 7
+activeState = 2
+bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_e08ii"), SubResource("Resource_2gilf"), SubResource("Resource_u0lld")])
 
 [node name="Phase3" type="Node2D" parent="Triggers"]
 
-[node name="LeftSlopeInvisibleBlock" parent="Triggers/Phase3" instance=ExtResource("16_wi2gq")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(896, 96)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_lo01i"), SubResource("Resource_fnr71"), SubResource("Resource_cygqm"), SubResource("Resource_juxbh")])
-
-[node name="RightSlopebreakableBlock" parent="Triggers/Phase3" instance=ExtResource("18_5wfbk")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(1056, 96)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_cvq47"), SubResource("Resource_ch067"), SubResource("Resource_y0urp"), SubResource("Resource_uoj1s")])
-
-[node name="32x32breakableBlock" parent="Triggers/Phase3" instance=ExtResource("9_5lj4m")]
-modulate = Color(0.501961, 1, 1, 0.203922)
-position = Vector2(1152, 96)
-show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_dbcdi"), SubResource("Resource_gvmpl"), SubResource("Resource_ooiih"), SubResource("Resource_g2kjt")])
+[node name="movingObject" parent="Triggers/Phase3" instance=ExtResource("19_k2624")]
+position = Vector2(912, -84)
+activeState = 3
+bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_i0lm3"), SubResource("Resource_7bbkh"), SubResource("Resource_b67xh")])
 
 [node name="32x32breakableBlock2" parent="Triggers/Phase3" instance=ExtResource("9_5lj4m")]
 modulate = Color(0.501961, 1, 1, 0.203922)
+position = Vector2(896, -68)
 show_button = false
-bossStates = Array[ExtResource("10_ki1uc")]([SubResource("Resource_kusox"), SubResource("Resource_n7265"), SubResource("Resource_dnh82"), SubResource("Resource_nooad")])
+activeState = 3
+metadata/_edit_group_ = true
+
+[node name="TriggerKeySprite" parent="Triggers/Phase3/32x32breakableBlock2" index="1"]
+position = Vector2(-8, 21)
 
 [node name="Phase4" type="Node2D" parent="Triggers"]
 
-[connection signal="body_entered" from="BossStateTrigger" to="BossStateTrigger" method="_on_body_entered"]
-[connection signal="body_entered" from="BossStateTrigger2" to="BossStateTrigger2" method="_on_body_entered"]
-[connection signal="body_entered" from="BossStateTrigger3" to="BossStateTrigger3" method="_on_body_entered"]
+[node name="trampolineTrigger" parent="Triggers/Phase4" instance=ExtResource("11_kq7b2")]
+position = Vector2(1088, -100)
+activeState = 4
+
+[node name="BlockSprite" parent="Triggers/Phase4/trampolineTrigger" index="0"]
+z_index = -4
+
+[node name="TransitionField" parent="." instance=ExtResource("20_axdoi")]
+position = Vector2(992, 704)
 
 [editable path="FallingBlocks/LeftRamp/64x32breakableBlock"]
+[editable path="FallingBlocks/LeftBotBar/BossStateTrigger2"]
+[editable path="FallingBlocks/RampyPart/invisibleBlock"]
+[editable path="FallingBlocks/TopPart/BossStateTrigger2"]
+[editable path="FallingBlocks/Right/BossStateTrigger2"]
+[editable path="Triggers/RightSlopebreakableBlock"]
 [editable path="Triggers/Phase1/LeftSlopeInvisibleBlock"]
+[editable path="Triggers/Phase3/32x32breakableBlock2"]
+[editable path="Triggers/Phase4/trampolineTrigger"]

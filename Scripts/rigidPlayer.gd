@@ -116,7 +116,7 @@ func reset():
 	STOP = false
 	
 	# boss checkpoint system :D
-	if (BossCheckpointsEnabled):
+	if (BossCheckpointsEnabled and BossPhasePositions.size() > ThisBossLevel.currentState):
 		starting_transform = Transform2D(0, BossPhasePositions[ThisBossLevel.currentState])
 
 func _integrate_forces(state):

@@ -66,7 +66,9 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 #Variables for boss levels
 @export_group("bossStates")
-@export var bossStates : Array[BossState] = []
+@export var activeState : int = 0
+@export var activeLength : int = 1
+@export var optional : bool = false
 
 func _ready():
 	# reset modulation in case boss editor forgot
@@ -98,10 +100,7 @@ func react():
 			button_fade_timer = button_fade_duration
 
 func reset(state : int = -1):
-	if (state == -1 or bossStates.size() == 0):
-		print("block Says THIS IS NOT A BOSS LEVEL")
-		print(state)
-		print(bossStates)
+	if (activeState == -1):
 		#if this is not a boss level
 		if show_button:
 			TriggerKeySprite.show()
@@ -117,12 +116,14 @@ func reset(state : int = -1):
 		moveRiderProgress = 0
 	else:
 		# if this is a boss level
-		print("TRIGGER HAS DETECTED BOSS LEVEL")
-		# find nearest preceding valid state
-		var validState = min(state, bossStates.size()-1)
-		
-		resetToState(validState)
+		resetToState(state)
 
+func phase_start(state : int):
+	if (state >= activeState and state < activeState+activeLength):
+		resetToState(state)
+
+func phase_end(state : int):
+	pass
 
 func _physics_process(delta):
 	if button_fade_timer > 0.0:
@@ -174,30 +175,15 @@ func riderReady():
 # BOSS STATE GETTERS
 func getBossState(index : int):
 	# verify long enough
-	if (index < 0 or bossStates.size() < index):
-		return null
-	return bossStates[index]
-
-func editBossState(index : int, pos : Vector2, active : bool, activated : bool):
-	print_debug("EDITING BOSS STATE")
-	# verify exists, if not return new index
-	if (index < 0 or bossStates.size() < index):
-		index = bossStates.size()
-		var newState : BossState = BossState.new()
-		bossStates.push_back(newState)
-	
-	var state = bossStates[index]
-	state.state_number = index
-	state.position = pos
-	state.active = active
-	state.activated = activated
+	if (index < 0):
+		return false
+	return (index > activeState and index < activeState+activeLength)
 
 func resetToState(state : int):
-	print("RESETTING TO STATE ", state)
-	var currState = bossStates[state]
-
-	if currState.active:
-		print("ACTIVE, SHOWING TRIGGER")
+	var active = (state >= activeState and state < activeState+activeLength)
+	activated = state >= activeState+activeLength
+	
+	if active and !activated:
 		TriggerKeySprite.show()
 		# Set the key to the "unpressed state"
 		TriggerKeySprite.frame = 0
@@ -209,11 +195,12 @@ func resetToState(state : int):
 		# Set the button trigger
 		TriggerKeySprite.modulate.a = 0.0
 		show_button = false
+		TriggerKeySprite.hide()
 	
-	activated = currState.activated
-	position = currState.position
 	occupied = false
 	ridingBody = null
 	riderInPosition = false
 	moveRiderProgress = 0
 
+func endPhase(newstate : int):
+	return

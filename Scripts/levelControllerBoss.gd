@@ -92,6 +92,8 @@ func reset(phase:int = 0) -> bool:
 		e.reset()
 	for w in wires:
 		w.reset()
+	for b in bossStateTriggers:
+		b.reset(phase)
 	player.reset()
 	#show the player
 	player.show()
@@ -144,11 +146,20 @@ func begin_phase(phase_number : int):
 		for child in bossStateTriggers:
 			child.reset(phase_number)
 		
+		# pop the poppable triggers
+		for child in triggerBlocks:
+			child.phase_end(currentState)
+		
 		# play animation
 		bossTransitioning = true
-		# TODO: uncomment
 		$BossAnimator.play(str(currentState)+'-'+str(phase_number))
 		await $BossAnimator.animation_finished
+		
+		# tell kids its ok to start now
+		for child in triggerBlocks:
+			child.phase_start(phase_number)
+		for child in movingObjects:
+			child.phase_start(phase_number)
 		
 		# set to next phase
 		bossTransitioning = false

@@ -27,11 +27,11 @@ func react():
 		BlockSprite.frame = 0
 
 func reset(state : int = 0):
-	print_debug("TRAMPOLINE IS INCOMPATIBLE WITH BOSS")
 	super.reset(state)
 	area2D.monitoring = false
 	BlockSprite.animation = "deactivated"
-	if startActivated:
+	if startActivated or state >= activeState+activeLength:
+		BlockSprite.animation = "activated"
 		react()
 		if show_button:
 			button_fade_timer = 0

@@ -1,0 +1,106 @@
+[gd_scene load_steps=14 format=3 uid="uid://byt2q2lqigjj1"]
+
+[ext_resource type="Script" path="res://Scripts/Boss/BossLevelScripts/BossStateTrigger.gd" id="1_i5vk2"]
+[ext_resource type="Shader" path="res://Art/TriggerArt/BossButton/buttonglow.gdshader" id="2_vmfs0"]
+[ext_resource type="Texture2D" uid="uid://cevcfb8ctquk0" path="res://Art/TriggerArt/BossButton/bossbuttontop.png" id="3_gm0l7"]
+[ext_resource type="Texture2D" uid="uid://c6avua0kf3t2l" path="res://Art/TriggerArt/BossButton/bossbutton.png" id="4_5vuwr"]
+[ext_resource type="Texture2D" uid="uid://41pprrf3gccx" path="res://Art/TriggerArt/BossButton/bossbuttoncover.png" id="5_ua5ht"]
+[ext_resource type="Texture2D" uid="uid://gwdv3rn1g86g" path="res://Art/TriggerArt/BossButton/bossbutton_overlay1.png" id="6_ps2pt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5etvo"]
+size = Vector2(256, 256)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obg2p"]
+shader = ExtResource("2_vmfs0")
+shader_parameter/shine = true
+shader_parameter/minBrightness = 0.4
+shader_parameter/topmask = ExtResource("3_gm0l7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gejrx"]
+atlas = ExtResource("4_5vuwr")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="Animation" id="Animation_5ecr1"]
+resource_name = "RESET"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button/button:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8qpv7"]
+resource_name = "activate"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button/button:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.4, 0.4, 0.4, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_15ptx"]
+resource_name = "activated"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button/button:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.4, 0.4, 0.4, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0h3tl"]
+_data = {
+"RESET": SubResource("Animation_5ecr1"),
+"activate": SubResource("Animation_8qpv7"),
+"activated": SubResource("Animation_15ptx")
+}
+
+[node name="BossStateTrigger" type="Area2D"]
+script = ExtResource("1_i5vk2")
+
+[node name="Box" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5etvo")
+
+[node name="button" type="StaticBody2D" parent="."]
+position = Vector2(-96, 36)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="button"]
+polygon = PackedVector2Array(-34, 15, -34, 12, -24, 7, 24, 7, 34, 12, 34, 15)
+
+[node name="button" type="Sprite2D" parent="button"]
+material = SubResource("ShaderMaterial_obg2p")
+texture = SubResource("AtlasTexture_gejrx")
+
+[node name="buttoncover" type="Sprite2D" parent="button/button"]
+texture = ExtResource("5_ua5ht")
+
+[node name="BossbuttonOverlay" type="Sprite2D" parent="button"]
+texture = ExtResource("6_ps2pt")
+
+[node name="buttonAnim" type="AnimationPlayer" parent="."]
+autoplay = "RESET"
+libraries = {
+"": SubResource("AnimationLibrary_0h3tl")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -11,6 +11,7 @@ class_name breakableBlocks
 func _ready():
 	super._ready()
 	explodeable_polygon.connect("finished_imploding_signal", finished_imploding)
+	modulate = Color.WHITE
 	reset()
 
 # Override the baseTrigger's react method to toggle visibility, collision, and emit particles.
@@ -19,8 +20,17 @@ func react():
 	destroy(true)
 
 func reset(state : int = 0):
-	print_debug("BREAKABLE BLOCK IS NOT BOSS COMPATIBLE")
 	super.reset(state)
+	
+	# failsafe for boss state (activated)
+	if (state >= activeState+activeLength):
+		react()
+		return
+	
+	# inactive boss state (dont show yet)
+	if (state < activeState):
+		return
+	
 	# unexplode the Block
 	explodeable_polygon.reset()
 	# Enable collision.
@@ -38,6 +48,12 @@ func reset(state : int = 0):
 	else:
 		explodeable_polygon.color.a = 0
 		explodeable_polygon.implode()
+
+func phase_end(state : int):
+	if (state >= activeState and state < activeState+activeLength):
+		if (state+1 >= activeState+activeLength):
+			TriggerKeySprite.hide()
+			react()
 
 func destroy(fadeKey: bool = true):
 	if !activated:
